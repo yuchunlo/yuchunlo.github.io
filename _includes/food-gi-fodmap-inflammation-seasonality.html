@@ -3,7 +3,7 @@
 <template><style>
 .app{--bg:#fff;--ink:light-dark(#1d2420,#edf1ec);--mu:light-dark(#566059,#abb6ad);--pan:color-mix(in srgb,var(--ink) 4%,var(--bg));--ln:light-dark(#d2dad0,#3a463d);--grid:light-dark(#dfe5dc,#2e3931);--g1:light-dark(#17723a,#58c97c);--g2:light-dark(#4fa56b,#8fd8a5);--gy:light-dark(#6f7a72,#98a49b);--o:light-dark(#d07a00,#f0ae45);--r:light-dark(#c2302a,#ff7c70);--b:light-dark(#2473b8,#74b6ee);--pk:light-dark(#cf4f86,#f290b9)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-:host{all:initial;display:block;width:100%;max-width:100%;height:70%;max-height:100%;overflow:hidden}
+:host{all:initial;display:block;width:100%;max-width:100%;height:67%;max-height:100%;overflow:hidden}
 .wrap{width:100%;height:100%;overflow:hidden;container:tf/size}
 .app{color:var(--ink);font:15px/1.5 system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
 .app{position:relative;width:100%;height:100%;overflow:hidden;display:grid;grid-template:"bar bar" auto "cv side" minmax(0,1fr)/minmax(0,1fr) 270px}
@@ -120,18 +120,19 @@ let sc=1,ox=0,oy=0;const P=(x,y,z)=>{const q=raw(x,y,z);return [ox+q[0]*sc,oy+q[
 function fit(){const a=W/H;box=[Math.max(1,Math.min(2.6,a*1.15)),Math.max(.75,Math.min(1.7,1/a)),1];let x0=9,x1=-9,y0=9,y1=-9;for(const x of[0,1])for(const y of[0,1])for(const z of[0,1]){const q=raw(x,y,z);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
  const s=W<520,l=s?54:62,r=s?34:46,t=H<330?30:s?48:44,b=H<330?34:s?46:54;sc=Math.min((W-l-r)/(x1-x0),(H-t-b)/(y1-y0))*zoom;const mx=(zoom-1)*W/2,my=(zoom-1)*H/2;px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));ox=l+(W-l-r)/2-(x0+x1)/2*sc+px;oy=t+(H-t-b)/2-(y0+y1)/2*sc+py}
 const line=(a,b,c,w=1,d=[])=>{cx.beginPath();cx.setLineDash(d);cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.strokeStyle=c;cx.lineWidth=w;cx.stroke();cx.setLineDash([])};
-const text=(s,x,y,al,col,font='13px')=>{cx.font=font+' system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';cx.textAlign=al;cx.textBaseline='middle';cx.lineWidth=4;cx.strokeStyle=C.bg;cx.lineJoin='round';cx.strokeText(s,x,y);cx.fillStyle=col;cx.fillText(s,x,y)};
+const FF=' system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
+let queue=[];const text=(s,x,y,al,font)=>{cx.font=font+FF;queue.push([s,x,y,al,cx.font])}; // 坐標與食物名稱共用同一套樣式，最後一起畫
 function draw(){
- if(!W||!H)return;fit();obs=[];cx.clearRect(0,0,W,H);const ax=MODES[mode],[A,B,Z]=ax.map(d=>DIM[d]);
+ if(!W||!H)return;fit();obs=[];queue=[];const fs=W<520?11:12,TK='500 '+fs+'px';cx.clearRect(0,0,W,H);const ax=MODES[mode],[A,B,Z]=ax.map(d=>DIM[d]);
  A.ticks.forEach(([v,,,h])=>{const c=h?C.gy:C.grid,d=h?[5,4]:[];line(P(v,0,0),P(v,0,1),c,1,d);line(P(v,0,0),P(v,1,0),c,1,d)});
  B.ticks.forEach(([v,,,h])=>{const c=h?C.gy:C.grid,d=h?[5,4]:[];line(P(0,v,0),P(1,v,0),c,1,d);line(P(1,v,0),P(1,v,1),c,1,d)});
  Z.ticks.forEach(([v,,,h])=>{const c=h?C.gy:C.grid,d=h?[5,4]:[];line(P(0,0,v),P(1,0,v),c,1,d);line(P(1,0,v),P(1,1,v),c,1,d)});
  const e=C.mu;[[0,0,1,1,0,1],[0,0,0,0,0,1],[0,0,0,0,1,0]].forEach(q=>line(P(q[0],q[1],q[2]),P(q[3],q[4],q[5]),e,1.6));
  [[1,0,0,1,1,0],[0,1,0,1,1,0],[1,1,0,1,1,1],[1,0,1,1,1,1],[0,0,0,1,0,0],[1,0,0,1,0,1]].forEach(q=>line(P(q[0],q[1],q[2]),P(q[3],q[4],q[5]),C.ln));
- const lab=(d,p,dx,dy,al)=>{const T=d.ticks,a=p(T[0][0]),b=p(T[T.length-1][0]),gap=Math.hypot(a[0]-b[0],a[1]-b[1])/T.length;let lx=-99,ly=-99;T.forEach(([v,t,m])=>{if(gap<27&&!m)return;const q=p(v),x=q[0]+dx,y=q[1]+dy;if(Math.abs(x-lx)<(d===DIM.s?25:34)&&Math.abs(y-ly)<14)return;lx=x;ly=y;text(t,x,y,al,C.mu);const w=cx.measureText(t).width,l=al==='left'?x:x-w;obs.push([l,y-8,l+w,y+8])})};
+ const lab=(d,p,dx,dy,al)=>{const T=d.ticks,a=p(T[0][0]),b=p(T[T.length-1][0]),gap=Math.hypot(a[0]-b[0],a[1]-b[1])/T.length;let lx=-99,ly=-99;T.forEach(([v,t,m])=>{if(gap<27&&!m)return;const q=p(v),x=q[0]+dx,y=q[1]+dy;if(Math.abs(x-lx)<(d===DIM.s?25:34)&&Math.abs(y-ly)<14)return;lx=x;ly=y;text(t,x,y,al,TK);const w=cx.measureText(t).width,l=al==='left'?x:x-w;obs.push([l,y-8,l+w,y+8])})};
  lab(A,v=>P(v,0,1),6,13,'left');lab(Z,v=>P(0,0,v),-6,13,'right');lab(B,v=>P(0,v,0),-8,0,'right');
  const bold='700 14px',mx=P(.5,0,1),mz=P(0,0,.5),my=P(0,1,0),k=W<520?34:44;
- text(A.n,Math.min(W-30,mx[0]+k),Math.min(H-10,mx[1]+k),'center',C.ink,bold);text(Z.n,Math.max(32,mz[0]-k*1.35),Math.min(H-10,mz[1]+k*1.25),'center',C.ink,bold);text(B.n,Math.max(24,my[0]),my[1]-16,'center',C.ink,bold);
+ text(A.n,Math.min(W-30,mx[0]+k),Math.min(H-10,mx[1]+k),'center',bold);text(Z.n,Math.max(32,mz[0]-k*1.35),Math.min(H-10,mz[1]+k*1.25),'center',bold);text(B.n,Math.max(24,my[0]),my[1]-16,'center',bold);
  obs.push([0,0,Math.min(W-95,275),26],[W-95,0,W,46],[mx[0]+k-20,mx[1]+k-10,mx[0]+k+20,mx[1]+k+10],[Math.max(32,mz[0]-k*1.35)-34,Math.min(H-10,mz[1]+k*1.25)-10,Math.max(32,mz[0]-k*1.35)+34,Math.min(H-10,mz[1]+k*1.25)+10],[my[0]-26,my[1]-26,my[0]+26,my[1]-6]);
  const S=list.map(r=>{r.s=P(...r.p);return r}).sort((a,b)=>a.s[2]-b.s[2]),id=ax[3],K=DIM[id],small=W<520;
  if(sel&&list.includes(sel)){const[x,y,z]=sel.p;line(P(x,y,z),P(x,0,z),C.ink,1.3,[3,3]);line(P(x,0,z),P(x,0,1),C.ink,1.3,[3,3]);line(P(x,0,z),P(0,0,z),C.ink,1.3,[3,3]);line(P(x,y,z),P(1,y,z),C.gy,1.2,[3,3]);line(P(x,y,z),P(x,y,0),C.gy,1.2,[3,3]);
@@ -139,7 +140,7 @@ function draw(){
  const paint=(r,f)=>{cx.save();cx.translate(r.s[0],r.s[1]);cx.scale(f,f);icon(cx,id,K.kind(r),EST[id](r));cx.restore()};
  const nm=r=>r.name.split('（')[0],vis=S.filter(r=>r.s[0]>0&&r.s[0]<W&&r.s[1]>0&&r.s[1]<H);
  // 名稱排版：從最近的位置往外找空位，避開其他名稱、圖示與軸標；離圖示較遠時加引線
- const fs=small?11:12,tak=[...obs],ic=vis.map(r=>[r.s[0]-6,r.s[1]-6,r.s[0]+6,r.s[1]+6,r]),far=small?44:H<400?52:100,todo=[];
+ const tak=[...obs],ic=vis.map(r=>[r.s[0]-6,r.s[1]-6,r.s[0]+6,r.s[1]+6,r]),far=small?44:H<400?52:100,todo=[];
  const hit=(q,o)=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1];
  cx.font=fs+'px system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
  const ord=[...vis].reverse().sort((a,b)=>(b===sel)-(a===sel)||(b===hov)-(a===hov)||!!b.lp-!!a.lp);
@@ -153,10 +154,11 @@ function draw(){
   if(!big)r.lp=ok?ok[0]:null;if(ok){tak.push(ok[1]);todo.push([r,ok[1],big])}}
  for(const [r,q] of todo){const ex=Math.max(q[0],Math.min(q[2],r.s[0])),ey=Math.max(q[1]+2,Math.min(q[3]-2,r.s[1]));if(Math.hypot(ex-r.s[0],ey-r.s[1])>15)line(r.s,[ex,ey],C.gy,.7)}
  S.forEach(r=>{if(r!==sel&&r!==hov)paint(r,(small?.62:.85)*Math.min(1.5,Math.sqrt(zoom)))});
- // 名稱只用純黑與純白：淺底為黑字白邊，深底為白字黑邊（對比 21:1）；先畫完所有邊框再畫字，邊框才不會蓋到鄰近的字
+ // 坐標與名稱只用純黑與純白：淺底為黑字白邊，深底為白字黑邊（對比 21:1）；先畫完所有邊框再畫字，邊框才不會蓋到鄰近的字
  const dk=getComputedStyle(app).colorScheme==='dark',FG=dk?'#fff':'#000',BD=dk?'#000':'#fff';
- cx.textAlign='left';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=4;cx.strokeStyle=BD;cx.fillStyle=FG;
- for(const pass of['strokeText','fillText'])for(const [r,q,big] of todo){cx.font=(big?'700 14px':'500 '+fs+'px')+' system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';cx[pass](nm(r),q[0]+1,(q[1]+q[3])/2)}
+ for(const [r,q,big] of todo)text(nm(r),q[0]+1,(q[1]+q[3])/2,'left',big?'700 14px':TK);
+ cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=4;cx.strokeStyle=BD;cx.fillStyle=FG;
+ for(const pass of['strokeText','fillText'])for(const [s,x,y,al,f] of queue){cx.font=f;cx.textAlign=al;cx[pass](s,x,y)}
  $('cnt').textContent=!list.length?'沒有符合的食材':todo.length<vis.length?`${list.length} 項，已顯示 ${todo.length} 個名稱，放大可看更多`:`顯示 ${list.length} 項`;
  for(const r of new Set([hov,sel]))if(r&&list.includes(r)){circ(cx,r.s[0],r.s[1],small?13:15);cx.fillStyle=C.bg;cx.fill();cx.strokeStyle=C.ink;cx.lineWidth=2;cx.stroke();paint(r,1.08)}
 }
