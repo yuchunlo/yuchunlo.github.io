@@ -3,7 +3,7 @@
 <template><style>
 .app{--bg:#fff;--ink:light-dark(#1d2420,#edf1ec);--mu:light-dark(#566059,#abb6ad);--pan:color-mix(in srgb,var(--ink) 4%,var(--bg));--ln:light-dark(#d2dad0,#3a463d);--grid:light-dark(#dfe5dc,#2e3931);--g1:light-dark(#17723a,#58c97c);--g2:light-dark(#4fa56b,#8fd8a5);--gy:light-dark(#6f7a72,#98a49b);--o:light-dark(#d07a00,#f0ae45);--r:light-dark(#c2302a,#ff7c70);--b:light-dark(#2473b8,#74b6ee);--pk:light-dark(#cf4f86,#f290b9)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-:host{all:initial;display:block;width:100%;max-width:100%;height:65%;max-height:100%;overflow:hidden}
+:host{all:initial;display:block;width:100%;max-width:100%;height:60%;max-height:100%;overflow:hidden}
 .wrap{width:100%;height:100%;overflow:hidden;container:tf/size}
 .app{color:var(--ink);font:15px/1.5 system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
 .app{position:relative;width:100%;height:100%;overflow:hidden;display:grid;grid-template:"bar bar" auto "cv side" minmax(0,1fr)/minmax(0,1fr) 270px}
@@ -188,7 +188,7 @@ cv.onpointerdown=e=>{shut();cv.setPointerCapture(e.pointerId);if(!pt.size)mv=0;p
 cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o){const h=near(e,16);if(h!==hov){hov=h;draw()}const T=$('tip');T.hidden=!h;if(h){T.textContent=`${h.name}\nGI ${h.gi_text}｜FODMAP ${h.fodmap_text}\n${h.inf_text}\n${h.season_text}`;T.style.left=cl(h.s[0]+18,4,Math.max(4,W-T.offsetWidth-4))+'px';T.style.top=cl(h.s[1]+18,4,Math.max(4,H-T.offsetHeight-4))+'px'}return}
  const dx=e.clientX-o[0],dy=e.clientY-o[1];mv+=Math.hypot(dx,dy);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);B=cv.getBoundingClientRect();px+=dx/2;py+=dy/2;if(pd)zat(zoom*d/pd,(a[0]+b[0])/2-B.left,(a[1]+b[1])/2-B.top);pd=d;mv=99}else if(mv>5&&(e.shiftKey||e.buttons===2)){px+=dx;py+=dy}else if(mv>5){az=cl(az-dx*.006,.12,1.45);el=cl(el+dy*.006,.06,1.2)}draw()};
 const up=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);if(mv<=5&&e.type==='pointerup'){const h=near(e,24);if(h)pick(h)}};cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=()=>{hov=null;$('tip').hidden=true;draw()};
-cv.addEventListener('wheel',e=>{e.preventDefault();const b=cv.getBoundingClientRect();zat(zoom*Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top);draw()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const b=cv.getBoundingClientRect();zat(zoom*Math.exp(-e.deltaY*.012),e.clientX-b.left,e.clientY-b.top);draw()},{passive:false});
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onkeydown=e=>{const k=e.key;if(k==='ArrowLeft')az=cl(az+.08,.12,1.45);else if(k==='ArrowRight')az=cl(az-.08,.12,1.45);else if(k==='ArrowUp')el=cl(el-.06,.06,1.2);else if(k==='ArrowDown')el=cl(el+.06,.06,1.2);else if(k==='+'||k==='=')zat(zoom*1.15,W/2,H/2);else if(k==='-')zat(zoom/1.15,W/2,H/2);else return;e.preventDefault();draw()};
 const theme=()=>{adapt();colors();legend();draw()};
