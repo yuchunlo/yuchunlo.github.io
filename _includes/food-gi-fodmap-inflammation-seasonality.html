@@ -3,11 +3,11 @@
 <template><style>
 .app{--bg:#fff;--ink:light-dark(#1d2420,#edf1ec);--mu:light-dark(#566059,#abb6ad);--pan:color-mix(in srgb,var(--ink) 4%,var(--bg));--ln:light-dark(#d2dad0,#3a463d);--grid:light-dark(#dfe5dc,#2e3931);--g1:light-dark(#17723a,#58c97c);--g2:light-dark(#4fa56b,#8fd8a5);--gy:light-dark(#6f7a72,#98a49b);--o:light-dark(#d07a00,#f0ae45);--r:light-dark(#c2302a,#ff7c70);--b:light-dark(#2473b8,#74b6ee);--pk:light-dark(#cf4f86,#f290b9)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-:host{all:initial;display:block;width:100%;max-width:100%;height:100%;max-height:100%;overflow:hidden}
+:host{all:initial;display:block;width:100%;max-width:100%;height:70%;max-height:100%;overflow:hidden}
 .wrap{width:100%;height:100%;overflow:hidden;container:tf/size}
 .app{color:var(--ink);font:15px/1.5 system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
 .app{position:relative;width:100%;height:100%;overflow:hidden;display:grid;grid-template:"bar bar" auto "cv side" minmax(0,1fr)/minmax(0,1fr) 270px}
-.bar{grid-area:bar;display:flex;gap:8px;align-items:end;padding:10px 14px;background:var(--pan);border-bottom:1px solid var(--ln)}
+.bar{grid-area:bar;display:flex;gap:8px;align-items:end;padding:10px 14px;background:color-mix(in srgb,var(--ink) 4%,transparent);border-bottom:1px solid var(--ln)}
 button,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:8px;min-height:42px;padding:0 10px}
 button{cursor:pointer;white-space:nowrap}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
 #sw{background:var(--g1);color:var(--bg);border-color:var(--g1);font-weight:700;padding:0 16px}
@@ -28,13 +28,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 #info nav{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--pan)}#info nav{align-items:center}#cl{margin-left:auto}
 #pg{padding:14px clamp(14px,3cqw,44px);overflow:hidden;display:grid;grid-template-columns:1.1fr 1.1fr .7fr;gap:0 clamp(16px,3cqw,44px);align-content:start;line-height:1.5}
 #pg h2{font-size:1.15em;line-height:1.3;margin:0 0 .35em}#pg ul,#pg p{margin:0;padding:0}#pg ul{padding-left:1.15em}#pg li{margin:0 0 .45em}
-@container tf (max-width:699px) and (min-height:480px){#pg{grid-template-columns:1fr;gap:.6em;padding:8px 14px;line-height:1.36}#pg li{margin-bottom:.12em}}a{color:inherit}
+@container tf (max-width:600px){#pg{grid-template-columns:1fr;gap:.6em;padding:8px 14px;line-height:1.36}#pg li{margin-bottom:.12em}}a{color:inherit}
 @container tf (max-width:1080px){#fb{display:block}#flt{display:none;position:absolute;z-index:4;left:0;right:0;top:63px;padding:12px 14px;background:var(--pan);border-bottom:1px solid var(--ln);grid-template-columns:repeat(3,1fr)}#flt.on{display:grid}}
-@container tf (max-width:700px) and (min-height:480px){.app{grid-template:"bar" auto "side" auto "cv" minmax(0,1fr) "det" auto/minmax(0,1fr)}.side{display:contents}
+@container tf (max-width:600px){.app{grid-template:"bar" auto "side" auto "cv" minmax(0,1fr) "det" auto/minmax(0,1fr)}.side{display:contents}
 #leg{grid-area:side;display:flex;flex-wrap:wrap;gap:0 12px;padding:6px 14px;font-size:13px;border-bottom:1px solid var(--ln)}#leg b{font-size:13px}#leg span{gap:3px}
-#det{grid-area:det;padding:8px 14px;background:var(--pan)}#det .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}#det h2{font-size:17px}.nav button{min-height:36px;padding:0 10px}#det dl{grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:4px}#det dl div{font-size:13px;grid-template-columns:auto 1fr;gap:6px;line-height:1.4}#det dl .w{grid-column:1/-1}
+#det{grid-area:det;padding:8px 14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}#det .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}#det h2{font-size:17px}.nav button{min-height:36px;padding:0 10px}#det dl{grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:4px}#det dl div{font-size:13px;grid-template-columns:auto 1fr;gap:6px;line-height:1.4}#det dl .w{grid-column:1/-1}
 #flt{grid-template-columns:1fr 1fr}.bar button{flex:1;padding:0 6px}}
-@container tf (max-height:560px){.bar{padding:5px 10px}#flt{top:53px}.side{padding:6px 10px;gap:5px}#leg{grid-template-columns:1fr 1fr;gap:0 6px;font-size:13px}#leg b{grid-column:1/-1}#leg canvas{width:18px;height:18px}#det{padding-top:4px}#det h2{font-size:16px}#det dl{gap:1px;margin-top:3px}#det dl div{font-size:13px;line-height:1.35;grid-template-columns:4.6em 1fr}.nav button{min-height:30px;font-size:13px}#info nav{padding:5px 14px}#pg{padding:8px 14px;line-height:1.36}#pg li{margin-bottom:.2em}}
+@container tf (max-width:600px) and (max-height:620px){.bar{padding:4px 8px;gap:6px}.bar>button{min-height:38px;font-size:14px}#flt{top:47px;padding:6px 10px;gap:4px 8px}#flt input,#flt select,#flt button{min-height:36px}#leg{padding:3px 10px;gap:0 8px;font-size:12px}#leg b{font-size:12px}#leg canvas{width:17px;height:17px}#det{padding:4px 10px}#det h2{font-size:15px}.nav button{min-height:30px;font-size:13px}#det dl{display:block;line-height:1.4;margin-top:2px}#det dl div{display:inline;font-size:12px;margin-right:9px}#det dt,#det dd{display:inline}#det dt{margin-right:4px}#cnt{left:10px;top:4px;font-size:12px}#rst{top:4px;min-height:30px;font-size:12px}#info nav{padding:3px 10px}#info nav button{min-height:32px}#pg{padding:5px 10px;line-height:1.28;gap:.3em}#pg li{margin:0}#pg h2{margin:0}}
+@container tf (min-width:601px) and (max-height:560px){.bar{padding:5px 10px}#flt{top:53px}.side{padding:6px 10px;gap:5px}#leg{grid-template-columns:1fr 1fr;gap:0 6px;font-size:13px}#leg b{grid-column:1/-1}#leg canvas{width:18px;height:18px}#det{padding-top:4px}#det h2{font-size:16px}#det dl{gap:1px;margin-top:3px}#det dl div{font-size:13px;line-height:1.35;grid-template-columns:4.6em 1fr}.nav button{min-height:30px;font-size:13px}#info nav{padding:5px 14px}#pg{padding:8px 14px;line-height:1.36}#pg li{margin-bottom:.2em}}
+@container tf (min-width:601px) and (max-height:340px){.bar{padding:3px 10px}.bar>button{min-height:36px}#flt{top:43px;padding:5px 10px;gap:4px 8px}#flt input,#flt select,#flt button{min-height:34px}.side{padding:4px 10px;gap:3px}#leg{font-size:12px;gap:0 6px;line-height:1.35}#leg b{font-size:12px}#leg canvas{width:15px;height:15px}#det{padding-top:3px}#det .hd{display:flex;justify-content:space-between;gap:6px;align-items:center}#det h2{font-size:14px}.nav button{min-height:26px;padding:0 7px;font-size:12px}#det dl{display:block;line-height:1.35;margin-top:2px}#det dl div{display:inline;font-size:12px;margin-right:8px}#det dt,#det dd{display:inline}#det dt{margin-right:4px}#info nav{padding:2px 14px}#info nav button{min-height:30px}#pg{padding:4px 12px;line-height:1.28}#pg li{margin:0}#pg h2{margin:0}}
 </style><div class="wrap"><div role=region class="app" aria-label="台灣食材三維圖">
 <div class="bar"><button id="sw" type="button">切換坐標</button><button id="fb" type="button" aria-expanded="false">篩選</button>
 <div id="flt"><label>搜尋食材<input id="q" type="search" placeholder="例如：地瓜"></label>
@@ -72,8 +74,8 @@ root.append(document.currentScript.previousElementSibling.content.cloneNode(true
 const app=root.querySelector('.app');
 // 單獨開啟此檔時補上手機寬度設定；嵌入正常網頁時不會執行
 if(document.compatMode==='BackCompat'&&!document.querySelector('meta[name=viewport]')){const m=document.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';document.head.append(m)}
-// 高度：上層有設定高度就填滿，沒有則用一個螢幕高
-if(host.clientHeight<200){const b=getComputedStyle(document.body);host.style.height=host.parentElement===document.body?`calc(100dvh - ${parseFloat(b.marginTop)+parseFloat(b.marginBottom)+parseFloat(b.paddingTop)+parseFloat(b.paddingBottom)}px)`:'100dvh';host.style.maxHeight='100dvh'}
+// 高度：上層容器的 70%；上層沒有設定高度時，用螢幕高的 70%
+if(host.clientHeight<50){const b=getComputedStyle(document.body);host.style.height=host.parentElement===document.body?`calc((100dvh - ${parseFloat(b.marginTop)+parseFloat(b.marginBottom)+parseFloat(b.paddingTop)+parseFloat(b.paddingBottom)}px) * .7)`:'70dvh'}
 // 只讀取所在頁面的底色來配合，不更動頁面本身
 const adapt=()=>{let e=host.parentElement,c='';while(e){const v=getComputedStyle(e).backgroundColor;if(v&&v!=='transparent'&&!/, 0\)$|\/ 0\)$/.test(v)){c=v;break}e=e.parentElement||(e.getRootNode().host??null)}
  if(!c){const s=getComputedStyle(document.documentElement).colorScheme;c=/dark/.test(s)&&(!/light/.test(s)||matchMedia('(prefers-color-scheme:dark)').matches)?'#121212':'#fff'}
@@ -115,14 +117,12 @@ function target(){const ax=MODES[mode],G={};D.forEach(r=>{r.t=ax.slice(0,3).map(
  for(const g of Object.values(G))if(g.length>1)g.forEach((r,n)=>{const q=Math.sqrt((n+.5)/g.length),a=n*2.39996,o=[Math.cos(a)*q,Math.sin(a)*q,((n*.618)%1-.5)*1.4];let j=0;ax.slice(0,3).forEach((d,h)=>{if(DIM[d].slot)r.t[h]+=o[j++]*DIM[d].slot*.4})})}
 const raw=(x,y,z)=>{x=(x-.5)*box[0];y=(y-.5)*box[1];z=(z-.5)*box[2];const c=Math.cos(az),s=Math.sin(az),x1=x*c+z*s,z1=-x*s+z*c;return [x1,-(y*Math.cos(el)-z1*Math.sin(el)),y*Math.sin(el)+z1*Math.cos(el)]};
 let sc=1,ox=0,oy=0;const P=(x,y,z)=>{const q=raw(x,y,z);return [ox+q[0]*sc,oy+q[1]*sc,q[2]]};
-function fit(){const a=W/H;box=[Math.max(1,Math.min(1.7,a*1.1)),Math.max(.75,Math.min(1.7,1/a)),1];let x0=9,x1=-9,y0=9,y1=-9;for(const x of[0,1])for(const y of[0,1])for(const z of[0,1]){const q=raw(x,y,z);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
- const s=W<520,l=s?54:62,r=s?34:46,t=s?48:44,b=s?46:54;sc=Math.min((W-l-r)/(x1-x0),(H-t-b)/(y1-y0))*zoom;const mx=(zoom-1)*W/2,my=(zoom-1)*H/2;px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));ox=l+(W-l-r)/2-(x0+x1)/2*sc+px;oy=t+(H-t-b)/2-(y0+y1)/2*sc+py}
+function fit(){const a=W/H;box=[Math.max(1,Math.min(2.6,a*1.15)),Math.max(.75,Math.min(1.7,1/a)),1];let x0=9,x1=-9,y0=9,y1=-9;for(const x of[0,1])for(const y of[0,1])for(const z of[0,1]){const q=raw(x,y,z);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+ const s=W<520,l=s?54:62,r=s?34:46,t=H<330?30:s?48:44,b=H<330?34:s?46:54;sc=Math.min((W-l-r)/(x1-x0),(H-t-b)/(y1-y0))*zoom;const mx=(zoom-1)*W/2,my=(zoom-1)*H/2;px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));ox=l+(W-l-r)/2-(x0+x1)/2*sc+px;oy=t+(H-t-b)/2-(y0+y1)/2*sc+py}
 const line=(a,b,c,w=1,d=[])=>{cx.beginPath();cx.setLineDash(d);cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.strokeStyle=c;cx.lineWidth=w;cx.stroke();cx.setLineDash([])};
 const text=(s,x,y,al,col,font='13px')=>{cx.font=font+' system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';cx.textAlign=al;cx.textBaseline='middle';cx.lineWidth=4;cx.strokeStyle=C.bg;cx.lineJoin='round';cx.strokeText(s,x,y);cx.fillStyle=col;cx.fillText(s,x,y)};
 function draw(){
  if(!W||!H)return;fit();obs=[];cx.clearRect(0,0,W,H);const ax=MODES[mode],[A,B,Z]=ax.map(d=>DIM[d]);
- const poly=(p,c)=>{cx.beginPath();p.forEach(q=>cx.lineTo(q[0],q[1]));cx.closePath();cx.fillStyle=c;cx.fill()};
- poly([P(0,0,0),P(1,0,0),P(1,0,1),P(0,0,1)],C.pan);
  A.ticks.forEach(([v,,,h])=>{const c=h?C.gy:C.grid,d=h?[5,4]:[];line(P(v,0,0),P(v,0,1),c,1,d);line(P(v,0,0),P(v,1,0),c,1,d)});
  B.ticks.forEach(([v,,,h])=>{const c=h?C.gy:C.grid,d=h?[5,4]:[];line(P(0,v,0),P(1,v,0),c,1,d);line(P(1,v,0),P(1,v,1),c,1,d)});
  Z.ticks.forEach(([v,,,h])=>{const c=h?C.gy:C.grid,d=h?[5,4]:[];line(P(0,0,v),P(1,0,v),c,1,d);line(P(1,0,v),P(1,1,v),c,1,d)});
@@ -132,13 +132,14 @@ function draw(){
  lab(A,v=>P(v,0,1),6,13,'left');lab(Z,v=>P(0,0,v),-6,13,'right');lab(B,v=>P(0,v,0),-8,0,'right');
  const bold='700 14px',mx=P(.5,0,1),mz=P(0,0,.5),my=P(0,1,0),k=W<520?34:44;
  text(A.n,Math.min(W-30,mx[0]+k),Math.min(H-10,mx[1]+k),'center',C.ink,bold);text(Z.n,Math.max(32,mz[0]-k*1.35),Math.min(H-10,mz[1]+k*1.25),'center',C.ink,bold);text(B.n,Math.max(24,my[0]),my[1]-16,'center',C.ink,bold);
+ obs.push([0,0,Math.min(W-95,275),26],[W-95,0,W,46],[mx[0]+k-20,mx[1]+k-10,mx[0]+k+20,mx[1]+k+10],[Math.max(32,mz[0]-k*1.35)-34,Math.min(H-10,mz[1]+k*1.25)-10,Math.max(32,mz[0]-k*1.35)+34,Math.min(H-10,mz[1]+k*1.25)+10],[my[0]-26,my[1]-26,my[0]+26,my[1]-6]);
  const S=list.map(r=>{r.s=P(...r.p);return r}).sort((a,b)=>a.s[2]-b.s[2]),id=ax[3],K=DIM[id],small=W<520;
  if(sel&&list.includes(sel)){const[x,y,z]=sel.p;line(P(x,y,z),P(x,0,z),C.ink,1.3,[3,3]);line(P(x,0,z),P(x,0,1),C.ink,1.3,[3,3]);line(P(x,0,z),P(0,0,z),C.ink,1.3,[3,3]);line(P(x,y,z),P(1,y,z),C.gy,1.2,[3,3]);line(P(x,y,z),P(x,y,0),C.gy,1.2,[3,3]);
   const j=ax.indexOf('s');if(j<3&&sel.pk.length&&!anim){const at=m=>{const q=[...sel.p];q[j]=sp(m);return P(...q)};sel.pk.forEach(m=>{const a=at(m);if(sel.pk.includes(m+1))line(a,at(m+1),C.b,3);circ(cx,a[0],a[1],3.5);cx.fillStyle=C.b;cx.fill()})}}
  const paint=(r,f)=>{cx.save();cx.translate(r.s[0],r.s[1]);cx.scale(f,f);icon(cx,id,K.kind(r),EST[id](r));cx.restore()};
  const nm=r=>r.name.split('（')[0],vis=S.filter(r=>r.s[0]>0&&r.s[0]<W&&r.s[1]>0&&r.s[1]<H);
  // 名稱排版：從最近的位置往外找空位，避開其他名稱、圖示與軸標；離圖示較遠時加引線
- const fs=small?11:12,tak=[...obs],ic=vis.map(r=>[r.s[0]-6,r.s[1]-6,r.s[0]+6,r.s[1]+6,r]),far=small?44:100,todo=[];
+ const fs=small?11:12,tak=[...obs],ic=vis.map(r=>[r.s[0]-6,r.s[1]-6,r.s[0]+6,r.s[1]+6,r]),far=small?44:H<400?52:100,todo=[];
  const hit=(q,o)=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1];
  cx.font=fs+'px system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif';
  const ord=[...vis].reverse().sort((a,b)=>(b===sel)-(a===sel)||(b===hov)-(a===hov)||!!b.lp-!!a.lp);
