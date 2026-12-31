@@ -6,6 +6,6 @@ date: 2026-12-31
 permalink: /food-gi-fodmap-inflammation-seasonality/
 ---
 
-<span style='display: none;'>FODMAPs are short-chain carbohydrates that can be poorly absorbed and fermented in the gut, potentially causing bloating, abdominal pain, and digestive discomfort in sensitive individuals. Understanding the relationship between FODMAPs and gut inflammation is important for supporting digestive health and making informed dietary choices. Food seasonality also plays a role in maintaining a balanced diet. Choosing fresh, locally available seasonal fruits and vegetables can provide a variety of nutrients, dietary fibre, and beneficial plant compounds. Combining seasonal eating with an appropriate FODMAP intake may help support gut health, improve digestive comfort, and promote overall well-being.</span>
+<span style='display: none;'>FODMAPs are fermentable carbohydrates found in various foods that may trigger digestive discomfort, bloating, and gut inflammation in sensitive individuals. Understanding the relationship between FODMAP intake and gut health can help support better digestion. Additionally, food seasonality plays an important role in nutrition, as seasonal fruits and vegetables offer fresh nutrients and dietary variety. Choosing seasonal, low-FODMAP foods may help promote digestive comfort and overall gut health.</span>
 
 {% include food-gi-fodmap-inflammation-seasonality.html %}
